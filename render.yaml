@@ -1,0 +1,33 @@
+# Configuration Render pour Montréal Airbnb Analyzer
+
+services:
+  - type: web
+    name: montreal-airbnb-analyzer
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY  
+        sync: false
+      - key: NEXT_PUBLIC_MAPBOX_TOKEN
+        sync: false
+      - key: NANOBANANA_API_KEY
+        sync: false
+      - key: RENDER_API_KEY
+        sync: false
+    healthCheckPath: /api/health
+    scaling:
+      minInstances: 1
+      maxInstances: 3
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
