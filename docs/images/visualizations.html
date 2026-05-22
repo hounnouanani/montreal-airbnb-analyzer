@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montréal Airbnb Analyzer - Visualisations</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1E3A8A, #FF6B35);
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .visualization {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        h2 {
+            color: #FF6B35;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .metro-line {
+            height: 4px;
+            background: linear-gradient(90deg, #FF6B35, #1E3A8A, #10B981);
+            border-radius: 2px;
+            margin: 20px 0;
+        }
+        .station {
+            background: white;
+            color: #1E3A8A;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .ant {
+            width: 20px;
+            height: 20px;
+            background: #FF6B35;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .heart {
+            font-size: 3em;
+            color: #EF4444;
+            animation: pulse 2s infinite;
+        }
+        .weather-card {
+            background: linear-gradient(135deg, #F59E0B, #3B82F6);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981, #F59E0B);
+            border-radius: 10px;
+            animation: progress 2s ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 75%; }
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #FF6B35;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗻 Montréal Airbnb Analyzer</h1>
+        <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px;">
+            Visualisez les disponibilités Airbnb à Montréal avec des interfaces innovantes et créatives
+        </p>
+
+        <!-- 1. Metro Dashboard -->
+        <div class="visualization">
+            <h2>🚇 Metro Dashboard</h2>
+            <p>Interface inspirée du plan de métro de Montréal avec des lignes colorées représentant les métriques Airbnb par quartier.</p>
+            
+            <div class="metro-line"></div>
+            
+            <div class="station">
+                <div>
+                    <strong>Vieux-Montréal</strong><br>
+                    <small>Ligne Orange - Station 1</small>
+                </div>
+                <div>
+                    <div style="font-size: 1.5em; font-weight: bold; color: #FF6B35;">234</div>
+                    <div style="font-size: 0.9em;">logements</div>
+                </div>
+            </div>
+            
+            <div class="station">
+                <div>
+                    <strong>Plateau Mont-Royal</strong><br>
+                    <small>Ligne Verte - Station 2</small>
+                </div>
+                <div>
+                    <div style="font-size: 1.5em; font-weight: bold; color: #10B981;">156</div>
+                    <div style="font-size: 0.9em;">logements</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+            <p style="text-align: center; font-size: 0.9em;">Disponibilité moyenne: 75% (273 jours/an)</p>
+        </div>
+
+        <!-- 2. Fourmis Montréalaises -->
+        <div class="visualization">
+            <h2>🐜 Fourmis Montréalaises</h2>
+            <p>Animation de colonie de fourmis représentant les flux touristiques et l'activité des logements Airbnb.</p>
+            
+            <div style="background: linear-gradient(135deg, #10B981, #F59E0B); padding: 30px; border-radius: 15px; position: relative; height: 200px;">
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #FF6B35; color: white; padding: 10px; border-radius: 50%; font-weight: bold;">NID</div>
+                
+                <div class="ant" style="position: absolute; top: 20%; left: 20%;"></div>
+                <div class="ant" style="position: absolute; top: 30%; left: 70%;"></div>
+                <div class="ant" style="position: absolute; top: 70%; left: 30%;"></div>
+                <div class="ant" style="position: absolute; top: 60%; left: 80%;"></div>
+                <div class="ant" style="position: absolute; top: 40%; left: 10%;"></div>
+            </div>
+            
+            <p style="text-align: center; font-size: 0.9em; margin-top: 15px;">
+                Les fourmis actives (orange) représentent les logements disponibles, les inactives (gris) les logements occupés.
+            </p>
+        </div>
+
+        <!-- 3. Battement de Cœur -->
+        <div class="visualization">
+            <h2>💓 Battement de Cœur</h2>
+            <p>Visualisation des pulsations par quartier montrant l'intensité d'activité Airbnb.</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <div class="heart">❤️</div>
+                <div style="font-size: 1.5em; margin: 10px 0;">72 BPM</div>
+                <div style="font-size: 0.9em; color: #ccc;">Plateau Mont-Royal</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%; background: linear-gradient(90deg, #EF4444, #F59E0B);"></div>
+            </div>
+            <p style="text-align: center; font-size: 0.9em;">Intensité d'activité: 60% (modérée)</p>
+        </div>
+
+        <!-- 4. Météo des Locations -->
+        <div class="visualization">
+            <h2>🌤️ Météo des Locations</h2>
+            <p>Interface météo intuitive traduisant les données de disponibilité en conditions météorologiques.</p>
+            
+            <div class="weather-card">
+                <div style="font-size: 3em;">☀️</div>
+                <div style="font-size: 1.5em; margin: 10px 0;">Montréal - Saison touristique</div>
+                <div style="font-size: 1.2em;">72% de disponibilité</div>
+                <div style="font-size: 0.9em; margin-top: 10px;">Conditions favorables aux locations</div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">☀️</div>
+                    <div>Très disponible</div>
+                    <div style="font-size: 0.8em;">80%+</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">☁️</div>
+                    <div>Disponible</div>
+                    <div style="font-size: 0.8em;">60-80%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🌧️</div>
+                    <div>Peu disponible</div>
+                    <div style="font-size: 0.8em;">30-60%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Résumé -->
+        <div class="visualization" style="text-align: center;">
+            <h2>📊 Résumé</h2>
+            <p>Chaque visualisation offre une perspective unique sur les données Airbnb de Montréal:</p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div>Visualisations uniques</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">365</div>
+                    <div>Jours analysés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">967</div>
+                    <div>Logements suivis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div>Quartiers couverts</div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 1.1em;">
+                <strong>Concept innovant:</strong> Compter les jours d'ouverture des logements Airbnb à Montréal avec des interfaces créatives et intuitives.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
